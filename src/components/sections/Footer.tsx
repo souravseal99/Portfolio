@@ -1,13 +1,13 @@
 "use client";
 
 import { SITE_CONFIG } from "@/config";
-import { Github, Linkedin, Twitter, Heart } from "lucide-react";
+import { Github, Linkedin, Twitter } from "lucide-react";
 
 function DiscordIcon() {
   return (
     <svg
-      width="20"
-      height="20"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
@@ -21,23 +21,30 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-14 border-t border-white/[0.08] relative bg-black/25">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-6">
-        {/* Social Links (>=44x44px hit area, >=4.5:1 contrast, no scale jitter) */}
-        <div className="flex items-center gap-4">
+    <footer className="py-10 border-t border-border mt-12">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+          <span>&copy; {currentYear}</span>
+          <span className="text-foreground font-semibold">{SITE_CONFIG.name}</span>
+          <span>({SITE_CONFIG.handle})</span>
+          <span aria-hidden="true">·</span>
+          <span>{SITE_CONFIG.location}</span>
+        </div>
+
+        <div className="flex items-center gap-2">
           <SocialLink
             href={SITE_CONFIG.socials.github}
-            icon={<Github size={20} aria-hidden="true" />}
+            icon={<Github size={18} aria-hidden="true" />}
             label="GitHub"
           />
           <SocialLink
             href={SITE_CONFIG.socials.linkedin}
-            icon={<Linkedin size={20} aria-hidden="true" />}
+            icon={<Linkedin size={18} aria-hidden="true" />}
             label="LinkedIn"
           />
           <SocialLink
             href={SITE_CONFIG.socials.twitter}
-            icon={<Twitter size={20} aria-hidden="true" />}
+            icon={<Twitter size={18} aria-hidden="true" />}
             label="Twitter (X)"
           />
           <SocialLink
@@ -45,22 +52,6 @@ export default function Footer() {
             icon={<DiscordIcon />}
             label="Discord"
           />
-        </div>
-
-        {/* Accessible Contrast Credit */}
-        <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-2 text-xs font-mono text-slate-400">
-            <span>Built with precision by</span>
-            <span className="text-white font-semibold">{SITE_CONFIG.name}</span>
-            <Heart
-              size={14}
-              aria-hidden="true"
-              className="text-cyan-400 fill-cyan-400/20 motion-reduce:animate-none"
-            />
-          </div>
-          <div className="text-[11px] font-mono text-slate-400">
-            &copy; {currentYear} {"//"} {SITE_CONFIG.handle} · Digital Portfolio
-          </div>
         </div>
       </div>
     </footer>
@@ -82,7 +73,7 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="min-w-11 min-h-11 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-white/5 transition-colors"
+      className="min-w-11 min-h-11 inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
     >
       {icon}
     </a>

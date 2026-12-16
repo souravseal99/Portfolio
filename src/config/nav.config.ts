@@ -1,16 +1,53 @@
-import { Terminal, Briefcase, Monitor, Cpu, Send, LucideIcon } from "lucide-react";
+import { Compass, Briefcase, Layers, Cpu, Send, LucideIcon } from "lucide-react";
 
 export interface NavItem {
+  index: string;
   name: string;
+  editorialLabel: string;
   href: string;
   mobileLabel: string;
   icon: LucideIcon;
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { name: "~/terminal", href: "#main", mobileLabel: "Terminal", icon: Terminal },
-  { name: "career.log", href: "#experience", mobileLabel: "Career", icon: Briefcase },
-  { name: "projects.ide", href: "#projects", mobileLabel: "Projects", icon: Monitor },
-  { name: "tech_arsenal", href: "#arsenal", mobileLabel: "Arsenal", icon: Cpu },
-  { name: "connect.sh", href: "#contact", mobileLabel: "Connect", icon: Send },
+  {
+    index: "01",
+    name: "Overview",
+    editorialLabel: "Overview",
+    href: "#main",
+    mobileLabel: "Overview",
+    icon: Compass,
+  },
+  {
+    index: "02",
+    name: "Experience",
+    editorialLabel: "Experience",
+    href: "#experience",
+    mobileLabel: "Career",
+    icon: Briefcase,
+  },
+  {
+    index: "03",
+    name: "Selected Work",
+    editorialLabel: "Selected Work",
+    href: "#projects",
+    mobileLabel: "Work",
+    icon: Layers,
+  },
+  {
+    index: "04",
+    name: "Stack & Tools",
+    editorialLabel: "Stack & Tools",
+    href: "#arsenal",
+    mobileLabel: "Stack",
+    icon: Cpu,
+  },
+  {
+    index: "05",
+    name: "Contact",
+    editorialLabel: "Contact",
+    href: "#contact",
+    mobileLabel: "Contact",
+    icon: Send,
+  },
 ];

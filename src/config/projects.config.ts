@@ -3,6 +3,19 @@ export interface ArchitectureHighlight {
   description: string;
 }
 
+export interface SystemLayer {
+  tier: string;
+  title: string;
+  tech: string;
+  flow: string;
+}
+
+export interface SystemSnapshot {
+  title: string;
+  summary: string;
+  layers: SystemLayer[];
+}
+
 export interface ProjectDeployment {
   name: string;
   url: string;
@@ -21,6 +34,7 @@ export interface ProjectItem {
   stack: string[];
   highlights?: string[];
   architectureTrio?: ArchitectureHighlight[];
+  systemSnapshot?: SystemSnapshot;
   deployments?: ProjectDeployment[];
   codeSnippet?: {
     language: string;
@@ -57,6 +71,31 @@ export const PROJECTS_DATA: ProjectItem[] = [
         description: "JWT token rotation combined with endpoint-level rate limiting and household tenancy guards.",
       },
     ],
+    systemSnapshot: {
+      title: "3-Layer System Architecture",
+      summary:
+        "End-to-end data flow connecting optimistic client mutations to tenancy-guarded API gateways and ACID database transactions.",
+      layers: [
+        {
+          tier: "01 · Client",
+          title: "Optimistic UI & Cache",
+          tech: "React 19 · TanStack Query v5",
+          flow: "Instant local state updates with deterministic rollback on network errors during multi-member expense settlements.",
+        },
+        {
+          tier: "02 · Gateway",
+          title: "Tenancy & Token Auth",
+          tech: "Node.js · Express · JWT",
+          flow: "Cryptographic access/refresh token rotation paired with endpoint rate-limiting and room-level isolation guards.",
+        },
+        {
+          tier: "03 · Storage",
+          title: "Atomic Ledger Engine",
+          tech: "PostgreSQL · Prisma ORM",
+          flow: "ACID multi-table transactions ensuring expense splits, chore logs, and inventory state commit atomically.",
+        },
+      ],
+    },
     deployments: [
       {
         name: "Production (Beta)",

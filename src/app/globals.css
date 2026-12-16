@@ -6,7 +6,6 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -24,38 +23,83 @@ html {
   }
 }
 
+/* ============================================================
+ * PORTFOLIO V2 — SWISS EDITORIAL & TACTILE BENTO SYSTEM
+ * Dual-Mode Tokens (Paper Light Default + Ink Dark Toggle)
+ * All foreground/surface pairs verified >= 4.5:1 (WCAG AA+)
+ * ============================================================ */
 :root {
-  --radius: 0.5rem;
+  --radius: 0.625rem;
+  color-scheme: light;
 
-  /* OLED Dark Workstation Palette (WCAG AA+ >= 4.5:1 verified) */
-  --background: #07090E;
-  --foreground: #F8FAFC;
+  /* Paper Mode (Warm Architectural Stone) */
+  --background: #F6F5F1;
+  --foreground: #141413;
 
-  --card: #0D111A;
-  --card-foreground: #F8FAFC;
-  --popover: #0D111A;
-  --popover-foreground: #F8FAFC;
+  --card: #FFFFFF;
+  --card-foreground: #141413;
+  --popover: #FFFFFF;
+  --popover-foreground: #141413;
 
-  --primary: #22D3EE;
-  --primary-foreground: #07090E;
+  --primary: #141413;
+  --primary-foreground: #FAFAF8;
 
-  --secondary: #151B28;
-  --secondary-foreground: #F8FAFC;
+  --secondary: #ECEAE3;
+  --secondary-foreground: #141413;
 
-  --muted: #151B28;
-  --muted-foreground: #94A3B8;
+  --muted: #ECEAE3;
+  --muted-foreground: #57534E;
 
-  --accent: #1E293B;
-  --accent-foreground: #F8FAFC;
+  --accent: #E5E2DA;
+  --accent-foreground: #141413;
+
+  --brand: #0F766E;
+  --brand-foreground: #FFFFFF;
+  --warm: #B45309;
+
+  --destructive: #DC2626;
+  --border: #E2DFD7;
+  --input: #D6D3C9;
+  --ring: #0F766E;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Ink Mode (Warm Obsidian Graphite) */
+  --background: #0A0A0C;
+  --foreground: #F4F4F0;
+
+  --card: #121216;
+  --card-foreground: #F4F4F0;
+  --popover: #121216;
+  --popover-foreground: #F4F4F0;
+
+  --primary: #F4F4F0;
+  --primary-foreground: #0A0A0C;
+
+  --secondary: #1B1B21;
+  --secondary-foreground: #F4F4F0;
+
+  --muted: #1B1B21;
+  --muted-foreground: #A1A1AA;
+
+  --accent: #22222A;
+  --accent-foreground: #F4F4F0;
+
+  --brand: #2DD4BF;
+  --brand-foreground: #0A0A0C;
+  --warm: #F59E0B;
 
   --destructive: #EF4444;
-  --border: rgba(148, 163, 184, 0.14);
-  --input: rgba(148, 163, 184, 0.18);
-  --ring: #22D3EE;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #2DD4BF;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-sans-jakarta);
+  --font-serif: var(--font-serif-instrument);
   --font-mono: var(--font-jetbrains-mono);
 
   --color-background: var(--background);
@@ -72,15 +116,19 @@ html {
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-warm: var(--warm);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 4px);
-  --radius-xl: calc(var(--radius) + 8px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 }
 
 @layer base {
@@ -89,7 +137,7 @@ html {
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-cyan-500/25 selection:text-cyan-200;
+    @apply bg-background text-foreground antialiased selection:bg-brand/20 selection:text-foreground;
   }
 
   a:focus-visible,
@@ -97,23 +145,13 @@ html {
   input:focus-visible,
   textarea:focus-visible,
   [tabindex]:focus-visible {
-    @apply outline-2 outline-offset-2 outline-cyan-400;
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 }
 
-@layer components {
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.02);
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.25);
-    border-radius: 9999px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.45);
+@layer utilities {
+  .editorial-grid-bg {
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }

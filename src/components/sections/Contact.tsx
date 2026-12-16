@@ -32,16 +32,12 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateField(field: keyof FormFields, value: string): string | undefined {
   const trimmed = value.trim();
-  if (field === "name") {
-    if (!trimmed) return "Please enter your name.";
-  }
+  if (field === "name" && !trimmed) return "Please enter your name.";
   if (field === "email") {
     if (!trimmed) return "Please enter your email address.";
     if (!EMAIL_PATTERN.test(trimmed)) return "Enter a valid email address (e.g. alex@company.com).";
   }
-  if (field === "message") {
-    if (!trimmed) return "Please include a short note or inquiry.";
-  }
+  if (field === "message" && !trimmed) return "Please include a short note or inquiry.";
   return undefined;
 }
 
@@ -66,7 +62,6 @@ export default function Contact() {
 
   const handleFieldChange = (field: keyof FormFields, value: string) => {
     setFormState((prev) => ({ ...prev, [field]: value }));
-    // Clear existing field error as soon as the value becomes valid
     if (errors[field]) {
       const nextError = validateField(field, value);
       setErrors((prev) => {
@@ -80,7 +75,7 @@ export default function Contact() {
 
   const handleFieldBlur = (field: keyof FormFields) => {
     setTouched((prev) => ({ ...prev, [field]: true }));
-    if (!formState[field].trim()) return; // Avoid premature error before entry; submit checks empty required fields
+    if (!formState[field].trim()) return;
     const err = validateField(field, formState[field]);
     setErrors((prev) => {
       const updated = { ...prev };
@@ -145,19 +140,22 @@ export default function Contact() {
   };
 
   return (
-    <div className="rounded-xl bg-card/80 backdrop-blur-md border border-white/[0.08] p-6 sm:p-8 flex flex-col gap-8 shadow-2xl">
+    <div className="flex flex-col gap-8">
       <SectionHeader
-        title="connect.sh"
+        index="05"
+        title="Get in Touch"
         subtitle="Direct Channels"
-        badge="status: open"
+        badge="Response < 24h"
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Left Column: Direct Developer Channels */}
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 shadow-xs">
+        {/* Left Column: Direct Channels */}
         <div className="flex flex-col justify-between gap-6">
           <div className="space-y-4">
-            <h3 className="font-bold text-white text-lg">Direct Reach &amp; Collaboration</h3>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-prose">
+            <h3 className="font-bold text-foreground text-xl">
+              Direct Reach &amp; Collaboration
+            </h3>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-prose">
               Available for full-time engineering roles, high-throughput backend architecture, or open-source initiatives.
             </p>
 
@@ -169,36 +167,35 @@ export default function Contact() {
                 className="w-full sm:w-auto h-11 justify-between gap-3 px-4 font-mono text-xs"
               >
                 <span className="flex items-center gap-2">
-                  <Mail size={15} className="text-cyan-400" aria-hidden="true" />
+                  <Mail size={15} className="text-brand" aria-hidden="true" />
                   <span>{SITE_CONFIG.email}</span>
                 </span>
                 {copied ? (
-                  <Check size={14} className="text-emerald-400" aria-hidden="true" />
+                  <Check size={14} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 ) : (
-                  <Copy size={14} className="text-slate-400" aria-hidden="true" />
+                  <Copy size={14} className="text-muted-foreground" aria-hidden="true" />
                 )}
               </Button>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300 pt-1">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-muted-foreground pt-1">
                 <span className="flex items-center gap-1.5">
-                  <MapPin size={13} className="text-slate-400" aria-hidden="true" />
+                  <MapPin size={13} aria-hidden="true" />
                   {SITE_CONFIG.location}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Clock size={13} className="text-slate-400" aria-hidden="true" />
+                  <Clock size={13} aria-hidden="true" />
                   {SITE_CONFIG.timezone}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Social Links (44px-friendly touch targets, SVG aria-hidden) */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/[0.08] text-xs font-mono">
+          <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-border text-xs font-mono">
             <a
               href={SITE_CONFIG.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-lg bg-slate-900 border border-white/[0.1] text-slate-200 hover:text-white hover:border-cyan-400/50 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-lg bg-muted/50 border border-border text-foreground hover:border-brand/50 transition-colors"
             >
               <Github size={14} aria-hidden="true" />
               <span>GitHub</span>
@@ -207,7 +204,7 @@ export default function Contact() {
               href={SITE_CONFIG.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-lg bg-slate-900 border border-white/[0.1] text-slate-200 hover:text-white hover:border-cyan-400/50 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-lg bg-muted/50 border border-border text-foreground hover:border-brand/50 transition-colors"
             >
               <Linkedin size={14} aria-hidden="true" />
               <span>LinkedIn</span>
@@ -216,7 +213,7 @@ export default function Contact() {
               href={SITE_CONFIG.socials.twitter}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-lg bg-slate-900 border border-white/[0.1] text-slate-200 hover:text-white hover:border-cyan-400/50 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-lg bg-muted/50 border border-border text-foreground hover:border-brand/50 transition-colors"
             >
               <Twitter size={14} aria-hidden="true" />
               <span>Twitter (X)</span>
@@ -224,24 +221,23 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Right Column: Accessible Form wired to Resend Server Action */}
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 text-xs">
-          {/* Focusable Validation Error Summary (WCAG) */}
+        {/* Right Column: Accessible Contact Form (Resend Server Action) */}
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           {errorEntries.length > 0 && (
             <div
               ref={errorSummaryRef}
               tabIndex={-1}
               role="alert"
               aria-labelledby="contact-error-summary-title"
-              className="p-3.5 rounded-lg bg-red-950/35 border border-red-500/40 text-red-200 space-y-1.5 outline-none"
+              className="p-3.5 rounded-lg bg-red-500/10 border border-destructive/40 text-destructive space-y-1.5 outline-none"
             >
-              <h4 id="contact-error-summary-title" className="font-mono text-xs font-semibold text-red-300">
+              <h4 id="contact-error-summary-title" className="font-mono text-xs font-semibold">
                 Please fix the following before sending:
               </h4>
               <ul className="list-disc pl-4 space-y-1 text-xs">
                 {errorEntries.map(([field, msg]) => (
                   <li key={field}>
-                    <a href={`#${fieldIds[field]}`} className="underline hover:text-white">
+                    <a href={`#${fieldIds[field]}`} className="underline">
                       {msg}
                     </a>
                   </li>
@@ -251,8 +247,8 @@ export default function Contact() {
           )}
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="contact-name" className="font-mono text-xs text-slate-300">
-              Name <span className="text-cyan-400" aria-hidden="true">*</span>
+            <label htmlFor="contact-name" className="font-mono text-xs text-foreground font-medium">
+              Name <span className="text-brand" aria-hidden="true">*</span>
             </label>
             <input
               id="contact-name"
@@ -267,20 +263,20 @@ export default function Contact() {
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? "contact-name-error" : undefined}
               placeholder="e.g. Alex Rivera"
-              className={`w-full min-h-11 px-3.5 py-2.5 rounded-lg bg-slate-900 border font-mono text-base sm:text-xs text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-50 ${
-                errors.name ? "border-red-500/70" : "border-white/[0.12] focus:border-cyan-400"
+              className={`w-full min-h-11 px-3.5 py-2.5 rounded-lg bg-background border text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 ${
+                errors.name ? "border-destructive" : "border-input"
               }`}
             />
             {touched.name && errors.name && (
-              <p id="contact-name-error" className="text-xs text-red-400 font-mono">
+              <p id="contact-name-error" className="text-xs text-destructive font-mono">
                 {errors.name}
               </p>
             )}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="contact-email" className="font-mono text-xs text-slate-300">
-              Email <span className="text-cyan-400" aria-hidden="true">*</span>
+            <label htmlFor="contact-email" className="font-mono text-xs text-foreground font-medium">
+              Email <span className="text-brand" aria-hidden="true">*</span>
             </label>
             <input
               id="contact-email"
@@ -295,20 +291,20 @@ export default function Contact() {
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? "contact-email-error" : undefined}
               placeholder="alex@company.com"
-              className={`w-full min-h-11 px-3.5 py-2.5 rounded-lg bg-slate-900 border font-mono text-base sm:text-xs text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-50 ${
-                errors.email ? "border-red-500/70" : "border-white/[0.12] focus:border-cyan-400"
+              className={`w-full min-h-11 px-3.5 py-2.5 rounded-lg bg-background border text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 ${
+                errors.email ? "border-destructive" : "border-input"
               }`}
             />
             {touched.email && errors.email && (
-              <p id="contact-email-error" className="text-xs text-red-400 font-mono">
+              <p id="contact-email-error" className="text-xs text-destructive font-mono">
                 {errors.email}
               </p>
             )}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="contact-message" className="font-mono text-xs text-slate-300">
-              Project / Opportunity Note <span className="text-cyan-400" aria-hidden="true">*</span>
+            <label htmlFor="contact-message" className="font-mono text-xs text-foreground font-medium">
+              Project / Opportunity Note <span className="text-brand" aria-hidden="true">*</span>
             </label>
             <textarea
               id="contact-message"
@@ -322,31 +318,30 @@ export default function Contact() {
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "contact-message-error" : undefined}
               placeholder="Role details, scope, or collaboration inquiry..."
-              className={`w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border font-mono text-base sm:text-xs text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 resize-none disabled:opacity-50 ${
-                errors.message ? "border-red-500/70" : "border-white/[0.12] focus:border-cyan-400"
+              className={`w-full px-3.5 py-2.5 rounded-lg bg-background border text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none disabled:opacity-50 ${
+                errors.message ? "border-destructive" : "border-input"
               }`}
             />
             {touched.message && errors.message && (
-              <p id="contact-message-error" className="text-xs text-red-400 font-mono">
+              <p id="contact-message-error" className="text-xs text-destructive font-mono">
                 {errors.message}
               </p>
             )}
           </div>
 
-          {/* Async Delivery Feedback Banner */}
           <div aria-live="polite">
             {feedbackMessage && (
               <div
                 className={`p-3 rounded-lg border flex items-start gap-2.5 leading-relaxed text-xs font-mono ${
                   status === "success"
-                    ? "bg-emerald-950/35 border-emerald-500/35 text-emerald-300"
-                    : "bg-red-950/35 border-red-500/35 text-red-300"
+                    ? "bg-emerald-500/10 border-emerald-500/35 text-emerald-700 dark:text-emerald-300"
+                    : "bg-red-500/10 border-destructive/40 text-destructive"
                 }`}
               >
                 {status === "success" ? (
-                  <CheckCircle2 size={15} className="shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
+                  <CheckCircle2 size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
                 ) : (
-                  <AlertCircle size={15} className="shrink-0 text-red-400 mt-0.5" aria-hidden="true" />
+                  <AlertCircle size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
                 )}
                 <span>{feedbackMessage}</span>
               </div>
@@ -357,12 +352,12 @@ export default function Contact() {
             type="submit"
             size="lg"
             disabled={status === "loading"}
-            className="h-11 mt-1 font-mono text-xs shadow-[0_0_20px_rgba(6,182,212,0.18)]"
+            className="h-11 mt-1 text-xs font-semibold"
           >
             {status === "loading" ? (
               <>
                 <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-                <span>Dispatching via Resend...</span>
+                <span>Sending message...</span>
               </>
             ) : status === "success" ? (
               <>
@@ -371,7 +366,7 @@ export default function Contact() {
               </>
             ) : (
               <>
-                <span>Execute: send_message.sh</span>
+                <span>Send Inquiry</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </>
             )}

@@ -2,6 +2,7 @@ import React from "react";
 import { Separator } from "@/components/ui/separator";
 
 interface SectionHeaderProps {
+  index?: string;
   title: string;
   subtitle?: string;
   badge?: string;
@@ -10,6 +11,7 @@ interface SectionHeaderProps {
 }
 
 export default function SectionHeader({
+  index,
   title,
   subtitle,
   badge,
@@ -18,18 +20,18 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-baseline gap-3 flex-wrap">
-            <h2 className="font-mono text-xl sm:text-2xl font-semibold text-white text-balance">
-              {title}
-            </h2>
-            {subtitle && (
-              <span className="font-mono text-xs text-slate-400">/ {subtitle}</span>
-            )}
+      <div className="flex items-end justify-between gap-4 flex-wrap">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-2.5 font-mono text-xs text-muted-foreground uppercase tracking-wider">
+            {index && <span className="text-brand font-semibold tabular-nums">{index}</span>}
+            {index && subtitle && <span aria-hidden="true">/</span>}
+            {subtitle && <span>{subtitle}</span>}
           </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground text-balance">
+            {title}
+          </h2>
           {description && (
-            <p className="text-sm text-slate-400 leading-relaxed max-w-prose">
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
               {description}
             </p>
           )}
@@ -38,15 +40,14 @@ export default function SectionHeader({
         <div className="flex items-center gap-3">
           {action}
           {badge && (
-            <span className="font-mono text-xs text-slate-400">
-              {"// "}
+            <span className="font-mono text-xs text-muted-foreground tabular-nums">
               {badge}
             </span>
           )}
         </div>
       </div>
 
-      <Separator className="bg-white/[0.08]" />
+      <Separator />
     </div>
   );
 }
