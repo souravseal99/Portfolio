@@ -148,7 +148,7 @@ export default function Contact() {
         badge="Response < 24h"
       />
 
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 shadow-xs">
+      <div className="rounded-xl border border-border bg-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 shadow-xs">
         {/* Left Column: Direct Channels */}
         <div className="flex flex-col justify-between gap-6">
           <div className="space-y-4">

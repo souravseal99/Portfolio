@@ -2,10 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Copy, Check, Github, Linkedin, Twitter, MapPin } from "lucide-react";
+import { ArrowUpRight, Copy, Check, Github, Linkedin, Twitter } from "lucide-react";
 import { SITE_CONFIG, NAV_ITEMS } from "@/config";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export default function DossierRail() {
@@ -24,7 +23,7 @@ export default function DossierRail() {
         }).format(new Date());
         setIstTime(`${formatted} IST`);
       } catch {
-        setIstTime("IST (UTC+5:30)");
+        setIstTime("IST");
       }
     };
     updateClock();
@@ -68,86 +67,74 @@ export default function DossierRail() {
 
   return (
     <aside
-      aria-label="Developer Dossier"
-      className="hidden lg:flex lg:w-[310px] xl:w-[340px] shrink-0 lg:sticky lg:top-10 lg:self-start flex-col gap-6 rounded-2xl border border-border bg-card p-6 shadow-xs"
+      aria-label="Developer Index"
+      className="hidden lg:flex lg:w-[260px] xl:w-[280px] shrink-0 lg:sticky lg:top-12 lg:self-start flex-col gap-7 lg:border-r lg:border-border lg:pr-8"
     >
-      {/* Identity Header + Theme Switcher */}
+      {/* Pure Typographic Identity + Theme Toggle */}
       <div className="flex items-start justify-between gap-3">
-        <Link href="#main" className="flex items-center gap-3 group">
-          <div className="w-11 h-11 rounded-xl bg-primary text-primary-foreground font-mono font-bold text-sm flex items-center justify-center shrink-0">
-            SS
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold text-foreground text-base tracking-tight group-hover:text-brand transition-colors">
-              {SITE_CONFIG.name}
-            </span>
-            <span className="font-mono text-xs text-muted-foreground">
-              {SITE_CONFIG.handle}
-            </span>
-          </div>
+        <Link href="#main" className="group flex flex-col gap-0.5">
+          <span className="font-bold text-foreground text-lg tracking-tight group-hover:text-brand transition-colors">
+            {SITE_CONFIG.name}
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            {SITE_CONFIG.handle}
+          </span>
         </Link>
         <ThemeToggle compact />
       </div>
 
-      {/* Role & Live Availability (single status dot) */}
-      <div className="flex flex-col gap-2">
-        <p className="text-sm font-medium text-foreground leading-snug">
-          {SITE_CONFIG.role} at{" "}
-          <span className="text-brand font-semibold">{SITE_CONFIG.company}</span>
+      {/* Concise Status & Local Time */}
+      <div className="flex flex-col gap-2 text-xs">
+        <p className="text-sm text-muted-foreground leading-snug">
+          {SITE_CONFIG.role}
+          <span className="block text-foreground font-medium">
+            {SITE_CONFIG.company} · {SITE_CONFIG.yearsExperience}
+          </span>
         </p>
 
-        <div className="flex items-center justify-between gap-2 text-xs font-mono text-muted-foreground">
-          <span className="inline-flex items-center gap-2 text-foreground">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            <span>{SITE_CONFIG.availability}</span>
-          </span>
+        <div className="flex items-center gap-2 font-mono text-foreground pt-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+          <span>{SITE_CONFIG.availability}</span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground pt-0.5">
-          <MapPin size={12} aria-hidden="true" className="shrink-0" />
-          <span>{SITE_CONFIG.location}</span>
-          {istTime && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">{istTime}</span>
-            </>
-          )}
-        </div>
+        <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
+          {SITE_CONFIG.location}
+          {istTime ? ` · ${istTime}` : ""}
+        </p>
       </div>
 
-      {/* Primary Actions */}
-      <div className="flex flex-col gap-2.5">
-        <Button asChild className="w-full h-10 justify-between px-4 text-xs">
+      {/* Actions */}
+      <div className="flex flex-col gap-2">
+        <Button asChild size="default" className="w-full h-9 justify-between px-3.5 text-xs">
           <a
             href={SITE_CONFIG.resumePdf}
             download={SITE_CONFIG.resumeDownloadName}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>Download Resume (PDF)</span>
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <span>Resume (PDF)</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </Button>
 
         <Button
           type="button"
           variant="outline"
+          size="default"
           onClick={copyEmail}
-          className="w-full h-10 justify-between px-4 font-mono text-xs"
+          className="w-full h-9 justify-between px-3.5 font-mono text-[11px]"
         >
-          <span className="truncate">{copied ? "Email copied to clipboard" : SITE_CONFIG.email}</span>
+          <span className="truncate">{copied ? "Copied email" : "Copy email"}</span>
           {copied ? (
-            <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+            <Check size={13} className="text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
           ) : (
-            <Copy size={14} className="text-muted-foreground shrink-0" aria-hidden="true" />
+            <Copy size={13} className="text-muted-foreground shrink-0" aria-hidden="true" />
           )}
         </Button>
       </div>
 
-      <Separator />
-
-      {/* Numbered Section Index */}
-      <nav aria-label="Section Index" className="flex flex-col gap-1">
+      {/* Minimal Vertical Index */}
+      <nav aria-label="Section Index" className="flex flex-col gap-0.5 border-t border-border pt-5">
         {NAV_ITEMS.map((item) => {
           const id = item.href.replace("#", "");
           const isActive = activeSection === id;
@@ -156,60 +143,54 @@ export default function DossierRail() {
               key={item.name}
               href={item.href}
               aria-current={isActive ? "location" : undefined}
-              className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors ${
+              className={`flex items-center gap-3 py-1.5 text-xs transition-colors ${
                 isActive
-                  ? "bg-muted text-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                  ? "text-foreground font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span className="flex items-center gap-3">
-                <span className={`font-mono text-[11px] tabular-nums ${isActive ? "text-brand" : "text-muted-foreground"}`}>
-                  {item.index}
-                </span>
-                <span>{item.editorialLabel}</span>
+              <span
+                className={`font-mono text-[11px] tabular-nums ${
+                  isActive ? "text-brand" : "text-muted-foreground"
+                }`}
+              >
+                {item.index}
               </span>
-              {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true" />
-              )}
+              <span>{item.editorialLabel}</span>
             </Link>
           );
         })}
       </nav>
 
-      <Separator />
-
-      {/* Social Links Row */}
-      <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
-        <span>Profiles</span>
-        <div className="flex items-center gap-1">
-          <a
-            href={SITE_CONFIG.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="min-w-9 min-h-9 inline-flex items-center justify-center rounded-lg hover:bg-muted hover:text-foreground transition-colors"
-          >
-            <Github size={16} aria-hidden="true" />
-          </a>
-          <a
-            href={SITE_CONFIG.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="min-w-9 min-h-9 inline-flex items-center justify-center rounded-lg hover:bg-muted hover:text-foreground transition-colors"
-          >
-            <Linkedin size={16} aria-hidden="true" />
-          </a>
-          <a
-            href={SITE_CONFIG.socials.twitter}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Twitter (X)"
-            className="min-w-9 min-h-9 inline-flex items-center justify-center rounded-lg hover:bg-muted hover:text-foreground transition-colors"
-          >
-            <Twitter size={16} aria-hidden="true" />
-          </a>
-        </div>
+      {/* Quiet Social Row */}
+      <div className="flex items-center gap-1 border-t border-border pt-4">
+        <a
+          href={SITE_CONFIG.socials.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          className="min-w-9 min-h-9 inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+        >
+          <Github size={15} aria-hidden="true" />
+        </a>
+        <a
+          href={SITE_CONFIG.socials.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          className="min-w-9 min-h-9 inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+        >
+          <Linkedin size={15} aria-hidden="true" />
+        </a>
+        <a
+          href={SITE_CONFIG.socials.twitter}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Twitter (X)"
+          className="min-w-9 min-h-9 inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+        >
+          <Twitter size={15} aria-hidden="true" />
+        </a>
       </div>
     </aside>
   );

@@ -148,10 +148,3 @@ html {
     @apply outline-2 outline-offset-2 outline-ring;
   }
 }
-
-@layer utilities {
-  .editorial-grid-bg {
-    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-}

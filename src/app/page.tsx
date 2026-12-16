@@ -9,36 +9,36 @@ import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-dvh bg-background text-foreground editorial-grid-bg overflow-x-clip pb-24 lg:pb-0">
+    <div className="min-h-dvh bg-background text-foreground overflow-x-clip pb-24 lg:pb-0">
       <Header />
 
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14 flex flex-col lg:flex-row gap-10 xl:gap-14">
-        {/* Sticky Editorial Dossier Rail (Desktop) */}
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 flex flex-col lg:flex-row gap-12 xl:gap-16">
+        {/* Open Editorial Left Rail (Desktop) */}
         <DossierRail />
 
         {/* Primary Editorial Canvas */}
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex-1 min-w-0 flex flex-col gap-20 md:gap-24 outline-none"
+          className="flex-1 min-w-0 flex flex-col gap-16 md:gap-20 outline-none"
         >
-          <section id="main" className="scroll-mt-20 lg:scroll-mt-10">
+          <section id="main" className="scroll-mt-20 lg:scroll-mt-12">
             <HeroBento />
           </section>
 
-          <section id="experience" className="scroll-mt-20 lg:scroll-mt-10">
+          <section id="experience" className="scroll-mt-20 lg:scroll-mt-12">
             <Experience />
           </section>
 
-          <section id="projects" className="scroll-mt-20 lg:scroll-mt-10">
+          <section id="projects" className="scroll-mt-20 lg:scroll-mt-12">
             <Projects />
           </section>
 
-          <section id="arsenal" className="scroll-mt-20 lg:scroll-mt-10">
+          <section id="arsenal" className="scroll-mt-20 lg:scroll-mt-12">
             <Skills />
           </section>
 
-          <section id="contact" className="scroll-mt-20 lg:scroll-mt-10">
+          <section id="contact" className="scroll-mt-20 lg:scroll-mt-12">
             <Contact />
           </section>
 

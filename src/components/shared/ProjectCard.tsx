@@ -15,17 +15,17 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, indexLabel }: ProjectCardProps) {
   return (
-    <Card className="rounded-2xl bg-card border-border overflow-hidden justify-between gap-0 py-0 shadow-xs hover:border-foreground/25 transition-colors">
-      <CardHeader className="px-6 py-4 border-b border-border bg-muted/40 flex-row items-center justify-between space-y-0 font-mono text-xs gap-2">
-        <span className="text-foreground font-medium truncate">
+    <Card className="rounded-xl bg-card border-border overflow-hidden justify-between gap-0 py-0 shadow-xs hover:border-foreground/25 transition-colors">
+      <CardHeader className="px-6 pt-5 pb-3 flex-row items-center justify-between space-y-0 font-mono text-xs gap-2">
+        <span className="text-brand font-semibold truncate">
           {indexLabel ? `${indexLabel} · ` : ""}
-          {project.fileName.replace(".tsx", "")}
+          {project.category}
         </span>
-        <span className="text-muted-foreground shrink-0">{project.category}</span>
+        <span className="text-muted-foreground shrink-0">{project.fileName}</span>
       </CardHeader>
 
-      <CardContent className="p-6 flex-1 flex flex-col gap-4">
-        <div className="space-y-2">
+      <CardContent className="px-6 pb-5 flex-1 flex flex-col gap-3.5">
+        <div className="space-y-1.5">
           <h3 className="font-bold text-foreground text-lg text-balance">
             {project.title}
           </h3>
@@ -43,7 +43,7 @@ export default function ProjectCard({ project, indexLabel }: ProjectCardProps) {
         )}
       </CardContent>
 
-      <CardFooter className="px-6 py-4 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+      <CardFooter className="px-6 py-3.5 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
         <span className="text-muted-foreground">{project.stack.join(" · ")}</span>
 
         <div className="flex items-center gap-2">
@@ -52,7 +52,7 @@ export default function ProjectCard({ project, indexLabel }: ProjectCardProps) {
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-9 px-2.5 py-1.5 rounded-lg text-brand font-medium hover:bg-muted transition-colors"
+              className="inline-flex items-center gap-1 min-h-9 px-2.5 py-1.5 rounded-lg text-foreground font-medium hover:text-brand hover:bg-muted transition-colors"
             >
               <span>GitHub</span>
               <ArrowUpRight size={13} aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function ProjectCard({ project, indexLabel }: ProjectCardProps) {
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-9 px-2.5 py-1.5 rounded-lg text-foreground hover:bg-muted transition-colors"
+              className="inline-flex items-center gap-1 min-h-9 px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
             >
               <span>Live</span>
               <ArrowUpRight size={13} aria-hidden="true" />

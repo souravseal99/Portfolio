@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useId } from "react";
-import { ArrowUpRight, ArrowRight, Globe } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 import { FEATURED_PROJECT, SECONDARY_PROJECTS } from "@/config";
 import SectionHeader from "@/components/shared/SectionHeader";
 import ProjectCard from "@/components/shared/ProjectCard";
@@ -26,8 +26,8 @@ export default function Projects() {
       />
 
       {/* Flagship Case Study: RoomMate */}
-      <Card className="rounded-2xl border-border bg-card overflow-hidden gap-0 py-0 shadow-xs">
-        <CardHeader className="px-6 py-4 border-b border-border bg-muted/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 space-y-0">
+      <Card className="rounded-xl border-border bg-card overflow-hidden gap-0 py-0 shadow-xs">
+        <CardHeader className="px-6 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 space-y-0">
           <div className="flex items-center gap-3 flex-wrap font-mono text-xs">
             <span className="font-semibold text-brand">01 · Flagship</span>
             <span className="text-muted-foreground" aria-hidden="true">/</span>
@@ -43,7 +43,7 @@ export default function Projects() {
           </div>
 
           <div
-            className="inline-flex items-center gap-1 p-1 rounded-lg bg-muted border border-border self-start sm:self-auto"
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-muted/70 border border-border self-start sm:self-auto"
             role="tablist"
             aria-label="RoomMate inspection tabs"
           >
@@ -98,10 +98,10 @@ export default function Projects() {
               id={archPanelId}
               role="tabpanel"
               aria-labelledby={archTabId}
-              className="flex flex-col gap-4"
+              className="flex flex-col gap-3"
             >
               {FEATURED_PROJECT.systemSnapshot && (
-                <div className="rounded-xl border border-border bg-muted/35 p-5 flex flex-col gap-4">
+                <>
                   <div className="flex items-baseline justify-between flex-wrap gap-2">
                     <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
                       {FEATURED_PROJECT.systemSnapshot.title}
@@ -111,12 +111,10 @@ export default function Projects() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    {FEATURED_PROJECT.systemSnapshot.layers.map((layer, idx) => (
-                      <div
-                        key={layer.tier}
-                        className="relative p-4 rounded-xl border border-border bg-card flex flex-col gap-2"
-                      >
+                  {/* Single Hairline-Divided 3-Column Spec Grid (Zero nested card boxes) */}
+                  <div className="rounded-xl border border-border overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border bg-muted/20">
+                    {FEATURED_PROJECT.systemSnapshot.layers.map((layer) => (
+                      <div key={layer.tier} className="p-5 flex flex-col gap-2">
                         <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                           <span className="text-brand font-semibold">{layer.tier}</span>
                           <span className="text-muted-foreground">{layer.tech}</span>
@@ -125,19 +123,10 @@ export default function Projects() {
                         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                           {layer.flow}
                         </p>
-
-                        {idx < 2 && (
-                          <div
-                            aria-hidden="true"
-                            className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full border border-border bg-card items-center justify-center text-muted-foreground"
-                          >
-                            <ArrowRight size={11} />
-                          </div>
-                        )}
                       </div>
                     ))}
                   </div>
-                </div>
+                </>
               )}
             </div>
           ) : (
@@ -145,7 +134,7 @@ export default function Projects() {
               id={envPanelId}
               role="tabpanel"
               aria-labelledby={envTabId}
-              className="grid grid-cols-1 md:grid-cols-3 gap-4"
+              className="rounded-xl border border-border overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border bg-muted/20"
             >
               {FEATURED_PROJECT.deployments?.map((dep) => (
                 <a
@@ -153,7 +142,7 @@ export default function Projects() {
                   href={dep.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-xl border border-border bg-muted/35 hover:bg-card hover:border-brand/50 transition-colors flex flex-col justify-between gap-4 group"
+                  className="p-5 hover:bg-muted/50 transition-colors flex flex-col justify-between gap-4 group"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
@@ -179,7 +168,7 @@ export default function Projects() {
           )}
         </CardContent>
 
-        <CardFooter className="px-6 sm:px-8 py-4 border-t border-border bg-muted/25 flex flex-wrap items-center justify-between gap-4">
+        <CardFooter className="px-6 sm:px-8 py-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
           <div className="font-mono text-xs text-muted-foreground">
             <span className="text-foreground font-medium">Stack: </span>
             <span>{FEATURED_PROJECT.stack.join(" · ")}</span>
@@ -187,7 +176,7 @@ export default function Projects() {
 
           <div className="flex flex-wrap items-center gap-3">
             {FEATURED_PROJECT.links.github && (
-              <Button asChild size="default" className="h-10 px-4 text-xs">
+              <Button asChild size="default" className="h-9 px-4 text-xs">
                 <a
                   href={FEATURED_PROJECT.links.github}
                   target="_blank"
@@ -199,7 +188,7 @@ export default function Projects() {
               </Button>
             )}
             {FEATURED_PROJECT.links.live && FEATURED_PROJECT.links.live !== FEATURED_PROJECT.links.github && (
-              <Button asChild variant="outline" size="default" className="h-10 px-4 text-xs">
+              <Button asChild variant="outline" size="default" className="h-9 px-4 text-xs">
                 <a
                   href={FEATURED_PROJECT.links.live}
                   target="_blank"
