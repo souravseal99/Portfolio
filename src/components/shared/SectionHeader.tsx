@@ -1,4 +1,5 @@
 import React from "react";
+import { Separator } from "@/components/ui/separator";
 
 interface SectionHeaderProps {
   title: string;
@@ -16,19 +17,36 @@ export default function SectionHeader({
   action,
 }: SectionHeaderProps) {
   return (
-    <div className="flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-white/[0.08]">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-3">
-          <h2 className="font-mono text-xl sm:text-2xl font-semibold text-white">{title}</h2>
-          {subtitle && <span className="font-mono text-xs text-slate-500">/ {subtitle}</span>}
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div className="flex flex-col gap-1">
+          <div className="flex items-baseline gap-3 flex-wrap">
+            <h2 className="font-mono text-xl sm:text-2xl font-semibold text-white text-balance">
+              {title}
+            </h2>
+            {subtitle && (
+              <span className="font-mono text-xs text-slate-400">/ {subtitle}</span>
+            )}
+          </div>
+          {description && (
+            <p className="text-sm text-slate-400 leading-relaxed max-w-prose">
+              {description}
+            </p>
+          )}
         </div>
-        {description && <p className="text-xs text-slate-400">{description}</p>}
+
+        <div className="flex items-center gap-3">
+          {action}
+          {badge && (
+            <span className="font-mono text-xs text-slate-400">
+              {"// "}
+              {badge}
+            </span>
+          )}
+        </div>
       </div>
 
-      <div className="flex items-center gap-3">
-        {action}
-        {badge && <span className="font-mono text-xs text-cyan-400">{badge}</span>}
-      </div>
+      <Separator className="bg-white/[0.08]" />
     </div>
   );
 }

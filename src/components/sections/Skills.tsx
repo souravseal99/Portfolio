@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useId } from "react";
 import { Search, Globe, Cpu, Layers, Package } from "lucide-react";
 import { TOOLS_CONFIG, CORE_DAILY_DRIVERS, TOOL_CATEGORIES } from "@/config";
 import { ToolCategoryCard } from "@/components/shared/ToolCategoryCard";
+import SectionHeader from "@/components/shared/SectionHeader";
 
 export default function Skills() {
   const [search, setSearch] = useState("");
+  const searchInputId = useId();
 
   const filtered = useMemo(() => {
     if (!search.trim()) return TOOLS_CONFIG;
@@ -21,50 +23,63 @@ export default function Skills() {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Section Header */}
-      <div className="flex items-center justify-between gap-4 flex-wrap pb-4 border-b border-white/[0.08]">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-3">
-            <h2 className="font-mono text-xl sm:text-2xl font-semibold text-white">tech_arsenal.json</h2>
-            <span className="font-mono text-xs text-slate-500">/ Single Source of Truth</span>
+      <SectionHeader
+        title="tech_arsenal.json"
+        subtitle="Single Source of Truth"
+        description="Categorized production stack with verified project and enterprise usage."
+        action={
+          <div className="relative w-full sm:w-80">
+            <label htmlFor={searchInputId} className="sr-only">
+              Filter tools by name, role, or project
+            </label>
+            <Search
+              size={14}
+              aria-hidden="true"
+              className="text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            />
+            <input
+              id={searchInputId}
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="filter by tool, role, or project..."
+              className="w-full min-h-10 pl-9 pr-3 py-2 rounded-lg bg-slate-950/90 border border-white/[0.12] text-white placeholder:text-slate-400 font-mono text-base sm:text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus:border-cyan-400"
+            />
           </div>
-          <p className="text-xs text-slate-400">
-            Categorized production stack with verified project and enterprise usage.
-          </p>
-        </div>
+        }
+      />
 
-        {/* Live Filter Input */}
-        <div className="relative w-full sm:w-80">
-          <Search size={14} className="text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="filter by tool, role, or project (e.g. RoomMate)..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-white placeholder:text-slate-600 font-mono text-xs focus:border-cyan-400 focus:outline-none"
-          />
-        </div>
-      </div>
+      {/* Screen reader live announcement for filter results */}
+      <p className="sr-only" aria-live="polite">
+        {search.trim()
+          ? `Showing ${filtered.length} ${filtered.length === 1 ? "tool" : "tools"} matching ${search.trim()}`
+          : ""}
+      </p>
 
-      {/* 4 Core Daily Drivers Banner */}
+      {/* 4 Core Daily Drivers Banner (12px outer / 8px inner radius) */}
       {!search.trim() && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-cyan-950/20 border border-cyan-500/30 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-xl bg-cyan-950/20 border border-cyan-500/30 flex flex-col gap-3">
+          <div className="flex items-center justify-between flex-wrap gap-2">
             <span className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-medium">
               Core Daily Drivers
             </span>
-            <span className="font-mono text-[11px] text-slate-400">Primary Enterprise &amp; Project Stack</span>
+            <span className="font-mono text-xs text-slate-300">
+              Primary Enterprise &amp; Project Stack
+            </span>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {CORE_DAILY_DRIVERS.map((tool) => (
-              <div key={tool.id} className="p-3 rounded-xl bg-slate-950/80 border border-white/[0.06] flex items-center gap-3">
-                {tool.id === "react-next" && <Globe size={18} className="text-cyan-400 shrink-0" />}
-                {tool.id === "typescript" && <Cpu size={18} className="text-blue-400 shrink-0" />}
-                {tool.id === "node-express" && <Layers size={18} className="text-emerald-400 shrink-0" />}
-                {tool.id === "postgresql" && <Package size={18} className="text-purple-400 shrink-0" />}
-                <div className="flex flex-col">
-                  <span className="font-bold text-white text-xs">{tool.name}</span>
-                  <span className="font-mono text-[10px] text-slate-500">{tool.role}</span>
+              <div
+                key={tool.id}
+                className="p-3 rounded-lg bg-slate-950/85 border border-white/[0.08] flex items-center gap-3"
+              >
+                {tool.id === "react-next" && <Globe size={18} aria-hidden="true" className="text-cyan-400 shrink-0" />}
+                {tool.id === "typescript" && <Cpu size={18} aria-hidden="true" className="text-blue-400 shrink-0" />}
+                {tool.id === "node-express" && <Layers size={18} aria-hidden="true" className="text-emerald-400 shrink-0" />}
+                {tool.id === "postgresql" && <Package size={18} aria-hidden="true" className="text-purple-400 shrink-0" />}
+                <div className="flex flex-col min-w-0">
+                  <span className="font-bold text-white text-xs sm:text-sm truncate">{tool.name}</span>
+                  <span className="font-mono text-[11px] text-slate-400 truncate">{tool.role}</span>
                 </div>
               </div>
             ))}

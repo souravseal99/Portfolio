@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { SITE_CONFIG, NAV_ITEMS } from "@/config";
 import WindowHeader from "@/components/shared/WindowHeader";
+import { Button } from "@/components/ui/button";
 
 interface TerminalLine {
   type: "input" | "output" | "error" | "info";
@@ -113,7 +114,7 @@ export default function Terminal() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
       e.preventDefault();
       executeCommand(input);
     }
@@ -123,43 +124,53 @@ export default function Terminal() {
     <div className="flex flex-col gap-8">
       {/* 1. Value Proposition & Headline */}
       <div className="flex flex-col gap-4 max-w-4xl">
-        <div className="mono text-xs text-cyan-400 uppercase tracking-widest font-mono">
+        <p className="text-xs text-cyan-400 uppercase tracking-widest font-mono">
           {SITE_CONFIG.hero.eyebrow}
-        </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.15]">
+        </p>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.15] text-balance">
           {SITE_CONFIG.hero.headline}
         </h1>
-        <p className="text-slate-300 text-sm md:text-base max-w-3xl leading-relaxed">
+        <p className="text-slate-300 text-sm sm:text-base max-w-prose leading-relaxed">
           {SITE_CONFIG.hero.elevatorPitch}
         </p>
       </div>
 
-      {/* 2. Primary Recruiter Actions */}
+      {/* 2. Primary Recruiter Actions (Shadcn Button, 8px radius) */}
       <div className="flex flex-wrap items-center gap-3">
-        <a
-          href={SITE_CONFIG.resumePdf}
-          download={SITE_CONFIG.resumeDownloadName}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cyan-400 text-slate-950 font-semibold text-xs tracking-wide hover:bg-cyan-300 transition shadow-[0_0_24px_rgba(6,182,212,0.25)] whitespace-nowrap"
+        <Button
+          asChild
+          size="lg"
+          className="h-11 px-5 text-xs tracking-wide shadow-[0_0_24px_rgba(6,182,212,0.2)]"
         >
-          <span>Download Resume (PDF)</span>
-          <ArrowUpRight size={15} />
-        </a>
+          <a
+            href={SITE_CONFIG.resumePdf}
+            download={SITE_CONFIG.resumeDownloadName}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Download Resume (PDF)</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </Button>
 
-        <button
+        <Button
           onClick={copyEmail}
           type="button"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/80 border border-white/[0.1] text-slate-300 font-mono text-xs hover:border-cyan-400/50 hover:text-white transition whitespace-nowrap"
+          variant="outline"
+          size="lg"
+          className="h-11 px-5 font-mono text-xs"
         >
-          {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-cyan-400" />}
-          <span>{copied ? "Copied to Clipboard! ✓" : `Copy Email: ${SITE_CONFIG.email}`}</span>
-        </button>
+          {copied ? (
+            <Check size={14} className="text-emerald-400" aria-hidden="true" />
+          ) : (
+            <Copy size={14} className="text-cyan-400" aria-hidden="true" />
+          )}
+          <span>{copied ? "Copied to Clipboard" : `Copy Email: ${SITE_CONFIG.email}`}</span>
+        </Button>
       </div>
 
-      {/* 3. Interactive Debian Terminal Window */}
-      <div className="w-full rounded-2xl bg-slate-950/80 backdrop-blur-md border border-white/[0.08] overflow-hidden shadow-2xl">
-        {/* Reusable Window Header */}
+      {/* 3. Interactive Debian Terminal Window (12px outer radius) */}
+      <div className="w-full rounded-xl bg-card/85 backdrop-blur-md border border-white/[0.08] overflow-hidden shadow-2xl">
         <WindowHeader
           title={SITE_CONFIG.terminal.title}
           branch={SITE_CONFIG.terminal.branch}
@@ -167,7 +178,12 @@ export default function Terminal() {
 
         {/* Terminal Body */}
         <div className="p-4 sm:p-6 flex flex-col gap-4">
-          <div ref={scrollRef} className="font-mono text-xs sm:text-sm flex flex-col gap-2 min-h-36 max-h-80 overflow-y-auto leading-relaxed custom-scrollbar">
+          <div
+            ref={scrollRef}
+            aria-live="polite"
+            aria-label="Terminal output"
+            className="font-mono text-xs sm:text-sm flex flex-col gap-2 min-h-36 max-h-80 overflow-y-auto leading-relaxed custom-scrollbar"
+          >
             {history.map((line, idx) => (
               <div key={idx} className="flex flex-col gap-1">
                 {line.type === "input" ? (
@@ -176,7 +192,11 @@ export default function Terminal() {
                     <span className="text-white">{line.content}</span>
                   </div>
                 ) : Array.isArray(line.content) ? (
-                  <div className={`flex flex-col gap-0.5 ${line.type === "error" ? "text-red-400" : "text-slate-300"}`}>
+                  <div
+                    className={`flex flex-col gap-0.5 ${
+                      line.type === "error" ? "text-red-400" : "text-slate-300"
+                    }`}
+                  >
                     {line.content.map((item, i) => (
                       <span key={i}>{item}</span>
                     ))}
@@ -190,15 +210,15 @@ export default function Terminal() {
             ))}
           </div>
 
-          {/* Interactive Input Form */}
+          {/* Interactive Input Form (16px mobile text prevents iOS zoom; clear focus ring) */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               executeCommand(input);
             }}
-            className="flex items-center gap-2 pt-3 border-t border-white/[0.08] font-mono text-xs sm:text-sm"
+            className="flex items-center gap-2 pt-3 border-t border-white/[0.08] font-mono text-base sm:text-sm"
           >
-            <label htmlFor="terminal-input" className="text-cyan-400 whitespace-nowrap">
+            <label htmlFor="terminal-input" className="text-cyan-400 whitespace-nowrap text-xs sm:text-sm">
               {promptPrefix}
             </label>
             <input
@@ -209,18 +229,19 @@ export default function Terminal() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="type 'help', 'uptime', or click below..."
-              className="w-full bg-transparent border-0 p-0 text-white placeholder:text-slate-600 focus:outline-none focus:ring-0 font-mono text-xs sm:text-sm"
+              aria-label="Terminal command input"
+              className="w-full rounded-md bg-transparent border border-transparent px-2 py-1.5 text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 font-mono text-base sm:text-sm"
             />
           </form>
 
-          {/* Preset Command Pills */}
+          {/* Preset Command Tokens (accessible min touch height + pointer cursor) */}
           <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
-            {["whoami", "uptime", "stack", "clear"].map((cmd) => (
+            {["whoami", "dmesg", "uptime", "stack", "clear"].map((cmd) => (
               <button
                 key={cmd}
                 type="button"
                 onClick={() => executeCommand(cmd)}
-                className="px-2.5 py-1 rounded-md bg-slate-900 border border-white/[0.08] text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 hover:bg-slate-800 transition"
+                className="min-h-9 min-w-11 px-3 py-1.5 rounded-lg cursor-pointer bg-slate-900 border border-white/[0.1] text-slate-200 hover:text-cyan-300 hover:border-cyan-400/50 hover:bg-slate-800 transition-colors"
               >
                 {cmd}
               </button>

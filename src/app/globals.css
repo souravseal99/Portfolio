@@ -2,181 +2,118 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Smooth scroll for navigation */
-html {
-  scroll-behavior: smooth;
-}
-
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 :root {
   --radius: 0.5rem;
-  
-  /* Figma Inspired Palette - Dark & Vibrant */
-  --background: #0B0118;
+
+  /* OLED Dark Workstation Palette (WCAG AA+ >= 4.5:1 verified) */
+  --background: #07090E;
   --foreground: #F8FAFC;
-  
-  --color-cyan: #00F5FF;
-  --color-pink: #FF00E5;
-  --color-purple: #BD00FF;
-  --color-deep-purple: #1A0B2E;
-  
-  --card: #150826;
+
+  --card: #0D111A;
   --card-foreground: #F8FAFC;
-  --popover: #150826;
+  --popover: #0D111A;
   --popover-foreground: #F8FAFC;
-  --primary: var(--color-cyan);
-  --primary-foreground: #0B0118;
-  --secondary: var(--color-purple);
+
+  --primary: #22D3EE;
+  --primary-foreground: #07090E;
+
+  --secondary: #151B28;
   --secondary-foreground: #F8FAFC;
-  --muted: #1A0B2E;
+
+  --muted: #151B28;
   --muted-foreground: #94A3B8;
-  --accent: var(--color-pink);
+
+  --accent: #1E293B;
   --accent-foreground: #F8FAFC;
+
   --destructive: #EF4444;
-  --border: #2D1B4D;
-  --input: #2D1B4D;
-  --ring: var(--color-cyan);
-  
-  /* Gradients */
-  --gradient-cyan-pink: linear-gradient(135deg, var(--color-cyan), var(--color-pink));
-  --gradient-purple-glow: radial-gradient(circle at center, rgba(189, 0, 255, 0.15) 0%, transparent 70%);
+  --border: rgba(148, 163, 184, 0.14);
+  --input: rgba(148, 163, 184, 0.18);
+  --ring: #22D3EE;
 }
 
 @theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-cyan-vibrant: var(--color-cyan);
-  --color-pink-vibrant: var(--color-pink);
-  --color-purple-vibrant: var(--color-purple);
-  --color-deep-bg: var(--color-deep-purple);
-  
-  --background-image-gradient-main: var(--gradient-cyan-pink);
-  
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
-    @apply bg-background text-foreground antialiased selection:bg-cyan-vibrant/30 selection:text-cyan-vibrant;
-    background-image: var(--gradient-purple-glow);
-    background-attachment: fixed;
+    @apply bg-background text-foreground antialiased selection:bg-cyan-500/25 selection:text-cyan-200;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-400;
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-card/40 backdrop-blur-md border border-white/10 rounded-xl;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  }
-  
-  .terminal-text {
-    @apply font-mono text-sm leading-relaxed;
-  }
-  
-  .neon-text-cyan {
-    @apply text-cyan-vibrant;
-    text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
-  }
-  
-  .neon-text-pink {
-    @apply text-pink-vibrant;
-    text-shadow: 0 0 10px rgba(255, 0, 229, 0.5);
-  }
-
-  .gradient-border {
-    position: relative;
-    border-radius: var(--radius);
-    background: var(--background);
-    background-clip: padding-box;
-    border: 1px solid transparent;
-  }
-
-  .gradient-border::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0; bottom: 0; left: 0;
-    z-index: -1;
-    margin: -1px;
-    border-radius: inherit;
-    background: var(--gradient-cyan-pink);
-  }
-
   .custom-scrollbar::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.02);
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
-  
-  .bg-grid-pattern {
-    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
-    background-size: 20px 20px;
+    background: rgba(148, 163, 184, 0.45);
   }
 }
