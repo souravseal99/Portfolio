@@ -34,7 +34,6 @@ export default function Skills() {
   return (
     <div className="flex flex-col gap-8">
       <SectionHeader
-        index="04"
         title="Stack &amp; Tooling"
         subtitle="Technical Index"
         description="Categorized production stack with verified enterprise and project usage."

@@ -77,19 +77,19 @@ export const PROJECTS_DATA: ProjectItem[] = [
         "End-to-end data flow connecting optimistic client mutations to tenancy-guarded API gateways and ACID database transactions.",
       layers: [
         {
-          tier: "01 · Client",
+          tier: "Client",
           title: "Optimistic UI & Cache",
           tech: "React 19 · TanStack Query v5",
           flow: "Instant local state updates with deterministic rollback on network errors during multi-member expense settlements.",
         },
         {
-          tier: "02 · Gateway",
+          tier: "Gateway",
           title: "Tenancy & Token Auth",
           tech: "Node.js · Express · JWT",
           flow: "Cryptographic access/refresh token rotation paired with endpoint rate-limiting and room-level isolation guards.",
         },
         {
-          tier: "03 · Storage",
+          tier: "Storage",
           title: "Atomic Ledger Engine",
           tech: "PostgreSQL · Prisma ORM",
           flow: "ACID multi-table transactions ensuring expense splits, chore logs, and inventory state commit atomically.",

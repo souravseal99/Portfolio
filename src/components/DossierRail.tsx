@@ -134,7 +134,7 @@ export default function DossierRail() {
       </div>
 
       {/* Minimal Vertical Index */}
-      <nav aria-label="Section Index" className="flex flex-col gap-0.5 border-t border-border pt-5">
+      <nav aria-label="Section Index" className="flex flex-col gap-1 border-t border-border pt-5">
         {NAV_ITEMS.map((item) => {
           const id = item.href.replace("#", "");
           const isActive = activeSection === id;
@@ -143,20 +143,13 @@ export default function DossierRail() {
               key={item.name}
               href={item.href}
               aria-current={isActive ? "location" : undefined}
-              className={`flex items-center gap-3 py-1.5 text-xs transition-colors ${
+              className={`py-1.5 pl-3 border-l-2 text-xs transition-colors ${
                 isActive
-                  ? "text-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "border-brand text-foreground font-semibold"
+                  : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
               }`}
             >
-              <span
-                className={`font-mono text-[11px] tabular-nums ${
-                  isActive ? "text-brand" : "text-muted-foreground"
-                }`}
-              >
-                {item.index}
-              </span>
-              <span>{item.editorialLabel}</span>
+              {item.editorialLabel}
             </Link>
           );
         })}

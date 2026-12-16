@@ -2,7 +2,6 @@ import React from "react";
 import { Separator } from "@/components/ui/separator";
 
 interface SectionHeaderProps {
-  index?: string;
   title: string;
   subtitle?: string;
   badge?: string;
@@ -11,7 +10,6 @@ interface SectionHeaderProps {
 }
 
 export default function SectionHeader({
-  index,
   title,
   subtitle,
   badge,
@@ -22,11 +20,11 @@ export default function SectionHeader({
     <div className="flex flex-col gap-4">
       <div className="flex items-end justify-between gap-4 flex-wrap">
         <div className="flex flex-col gap-1.5">
-          <div className="flex items-center gap-2.5 font-mono text-xs text-muted-foreground uppercase tracking-wider">
-            {index && <span className="text-brand font-semibold tabular-nums">{index}</span>}
-            {index && subtitle && <span aria-hidden="true">/</span>}
-            {subtitle && <span>{subtitle}</span>}
-          </div>
+          {subtitle && (
+            <span className="font-mono text-xs text-brand font-semibold uppercase tracking-wider">
+              {subtitle}
+            </span>
+          )}
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground text-balance">
             {title}
           </h2>

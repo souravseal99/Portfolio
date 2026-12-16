@@ -142,7 +142,6 @@ export default function Contact() {
   return (
     <div className="flex flex-col gap-8">
       <SectionHeader
-        index="05"
         title="Get in Touch"
         subtitle="Direct Channels"
         badge="Response < 24h"

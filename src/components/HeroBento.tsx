@@ -18,7 +18,7 @@ export default function HeroBento() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-2.5 font-mono text-xs text-muted-foreground uppercase tracking-wider">
-          <span className="text-brand font-semibold">01 / Overview</span>
+          <span className="text-brand font-semibold">Overview</span>
           <span aria-hidden="true">·</span>
           <span>{SITE_CONFIG.location}</span>
         </div>

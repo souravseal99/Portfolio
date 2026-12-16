@@ -6,7 +6,6 @@ export default function Experience() {
   return (
     <div className="flex flex-col gap-8">
       <SectionHeader
-        index="02"
         title="Experience &amp; Leadership"
         subtitle="Career Ledger"
         badge="2021 — Present"

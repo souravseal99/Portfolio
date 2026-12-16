@@ -10,15 +10,13 @@ import {
 
 interface ProjectCardProps {
   project: ProjectItem;
-  indexLabel?: string;
 }
 
-export default function ProjectCard({ project, indexLabel }: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card className="rounded-xl bg-card border-border overflow-hidden justify-between gap-0 py-0 shadow-xs hover:border-foreground/25 transition-colors">
       <CardHeader className="px-6 pt-5 pb-3 flex-row flex-wrap items-baseline justify-between space-y-0 font-mono text-xs gap-x-3 gap-y-1">
         <span className="text-brand font-semibold">
-          {indexLabel ? `${indexLabel} · ` : ""}
           {project.title}
         </span>
         <span className="text-muted-foreground shrink-0 text-[11px]">

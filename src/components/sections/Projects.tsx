@@ -19,7 +19,6 @@ export default function Projects() {
   return (
     <div className="flex flex-col gap-8">
       <SectionHeader
-        index="03"
         title="Selected Work"
         subtitle="Case Studies"
         badge="Open Source & Systems"
@@ -29,7 +28,7 @@ export default function Projects() {
       <Card className="rounded-xl border-border bg-card overflow-hidden gap-0 py-0 shadow-xs">
         <CardHeader className="px-6 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 space-y-0">
           <div className="flex items-center gap-2.5 flex-wrap font-mono text-xs">
-            <span className="font-semibold text-brand whitespace-nowrap">01 · Flagship</span>
+            <span className="font-semibold text-brand whitespace-nowrap">Flagship</span>
             <span className="text-muted-foreground" aria-hidden="true">/</span>
             <span className="text-foreground font-medium whitespace-nowrap">
               {FEATURED_PROJECT.category}
@@ -214,12 +213,8 @@ export default function Projects() {
 
       {/* Secondary Works Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {SECONDARY_PROJECTS.map((project, idx) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            indexLabel={`0${idx + 2}`}
-          />
+        {SECONDARY_PROJECTS.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
     </div>
