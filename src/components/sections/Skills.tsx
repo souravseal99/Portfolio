@@ -66,21 +66,26 @@ export default function Skills() {
           : ""}
       </p>
 
-      {/* Core Daily Drivers: Single Hairline-Divided Strip (Zero inner boxes) */}
+      {/* Core Daily Drivers: Balanced 2x2 Hairline Grid (Zero squished 4-col wraps) */}
       {!search.trim() && selectedCategory === "all" && (
         <div className="rounded-xl border border-border bg-card overflow-hidden shadow-xs">
-          <div className="px-4 py-2.5 border-b border-border bg-muted/30 flex items-center justify-between font-mono text-[11px]">
+          <div className="px-5 py-2.5 border-b border-border bg-muted/30 flex items-center justify-between font-mono text-[11px]">
             <span className="uppercase tracking-wider text-brand font-semibold">
               Core Daily Drivers
             </span>
             <span className="text-muted-foreground">Primary Stack</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border">
             {CORE_DAILY_DRIVERS.map((tool) => (
-              <div key={tool.id} className="p-4 flex flex-col gap-0.5">
-                <span className="font-bold text-foreground text-sm">{tool.name}</span>
-                <span className="text-xs text-muted-foreground">{tool.role}</span>
+              <div key={tool.id} className="p-4 sm:px-5 bg-card flex items-baseline justify-between gap-4">
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <span className="font-bold text-foreground text-sm">{tool.name}</span>
+                  <span className="text-xs text-muted-foreground">{tool.role}</span>
+                </div>
+                <span className="font-mono text-[11px] text-muted-foreground uppercase shrink-0">
+                  {tool.category}
+                </span>
               </div>
             ))}
           </div>
@@ -122,12 +127,8 @@ export default function Skills() {
         })}
       </div>
 
-      {/* Hairline-Divided Spec Columns */}
-      <div
-        className={`grid grid-cols-1 gap-6 ${
-          visibleCategories.length === 1 ? "md:grid-cols-1" : "md:grid-cols-3"
-        }`}
-      >
+      {/* Uniform Full-Width Category Spec Tables */}
+      <div className="flex flex-col gap-5">
         {visibleCategories.map((category) => (
           <ToolCategoryCard
             key={category.id}

@@ -35,7 +35,7 @@ export default function HeroBento() {
           {SITE_CONFIG.hero.elevatorPitch}
         </p>
 
-        {/* Mobile / Tablet Primary Actions (hidden on lg+ where DossierRail pins them) */}
+        {/* Mobile / Tablet Primary Actions */}
         <div className="flex lg:hidden flex-wrap items-center gap-3 pt-1">
           <Button asChild size="lg" className="h-11 px-5 text-xs">
             <a
@@ -65,21 +65,21 @@ export default function HeroBento() {
         </div>
       </div>
 
-      {/* Restrained Swiss Hairline Spec Strip (Zero boxes, zero repeated paragraphs) */}
+      {/* Uniform Swiss Hairline Spec Strip */}
       <dl className="border-y border-border grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
-        <div className="py-4 sm:pr-6 flex flex-col gap-1">
+        <div className="py-4 sm:pr-6 flex flex-col justify-between gap-1 min-w-0">
           <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
             Engineering Practice
           </dt>
           <dd className="text-sm font-semibold text-foreground">
-            Type safety from DB to UI
+            Type safety, DB to UI
           </dd>
           <dd className="text-xs text-muted-foreground">
             Optimistic mutations &amp; ACID ledgers
           </dd>
         </div>
 
-        <div className="py-4 sm:px-6 flex flex-col gap-1">
+        <div className="py-4 sm:px-6 flex flex-col justify-between gap-1 min-w-0">
           <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
             Enterprise Tenure
           </dt>
@@ -87,19 +87,19 @@ export default function HeroBento() {
             {SITE_CONFIG.yearsExperience} @ {SITE_CONFIG.company}
           </dd>
           <dd className="text-xs text-muted-foreground">
-            Fintech microservices &amp; React apps
+            Fintech APIs &amp; React platforms
           </dd>
         </div>
 
-        <div className="py-4 sm:pl-6 flex flex-col gap-1">
+        <div className="py-4 sm:pl-6 flex flex-col justify-between gap-1 min-w-0">
           <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-            System Environment
+            Workstation
           </dt>
           <dd className="text-sm font-semibold text-foreground font-mono">
             Debian GNU/Linux
           </dd>
           <dd className="text-xs text-muted-foreground">
-            Docker, CI/CD &amp; open-source tooling
+            Docker, CI/CD &amp; open source
           </dd>
         </div>
       </dl>

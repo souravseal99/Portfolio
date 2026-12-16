@@ -6,24 +6,19 @@ interface ToolCardProps {
 
 export function ToolCard({ tool }: ToolCardProps) {
   return (
-    <div className="px-4 py-3.5 hover:bg-muted/35 transition-colors flex flex-col gap-1">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="font-semibold text-foreground text-sm">
-          {tool.name}
-        </span>
-      </div>
+    <div className="px-5 py-3.5 hover:bg-muted/35 transition-colors grid grid-cols-1 md:grid-cols-[200px_1fr_auto] items-baseline gap-1 md:gap-6">
+      <span className="font-semibold text-foreground text-sm">
+        {tool.name}
+      </span>
 
-      <div className="text-xs text-muted-foreground leading-relaxed">
+      <span className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
         {tool.role}
-      </div>
+      </span>
 
       {tool.usedIn.length > 0 && (
-        <div className="pt-0.5 font-mono text-[11px] leading-relaxed">
-          <span className="text-muted-foreground">Used in: </span>
-          <span className="text-foreground font-medium">
-            {tool.usedIn.join(", ")}
-          </span>
-        </div>
+        <span className="font-mono text-[11px] text-muted-foreground md:text-right whitespace-normal md:whitespace-nowrap">
+          {tool.usedIn.join(" · ")}
+        </span>
       )}
     </div>
   );

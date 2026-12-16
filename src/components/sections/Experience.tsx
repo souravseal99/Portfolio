@@ -12,24 +12,24 @@ export default function Experience() {
         badge="2021 — Present"
       />
 
-      {/* Open Editorial Ledger (Zero outer card wrapper, pure hairline dividers) */}
+      {/* Uniform Two-Column Editorial Ledger */}
       <div className="flex flex-col divide-y divide-border">
         {EXPERIENCE_DATA.map((exp) => (
           <article
             key={exp.id}
-            className="pb-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4 md:gap-8"
+            className="py-7 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[190px_1fr] gap-3 md:gap-8"
           >
             <div className="flex flex-col gap-1 font-mono text-xs pt-0.5">
               <span className="text-foreground font-semibold tabular-nums">
                 {exp.duration}
               </span>
               <span className="text-muted-foreground">{exp.location}</span>
-              <span className="text-brand font-medium pt-1">
+              <span className="text-brand font-medium pt-0.5">
                 {exp.statusBadge}
               </span>
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 min-w-0">
               <div>
                 <h3 className="text-lg font-bold text-foreground">
                   {exp.company} — {exp.role}
@@ -74,14 +74,13 @@ export default function Experience() {
           </article>
         ))}
 
-        {/* Community & Open Source Leadership Rows */}
         {LEADERSHIP_DATA.map((lead) => (
           <article
             key={lead.id}
-            className="py-6 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8"
+            className="py-7 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[190px_1fr] gap-3 md:gap-8"
           >
             <div className="flex flex-col gap-1 font-mono text-xs pt-0.5">
-              <span className="text-foreground font-medium tabular-nums">
+              <span className="text-foreground font-semibold tabular-nums">
                 {lead.years}
               </span>
               <span className="text-warm font-medium">
@@ -89,7 +88,7 @@ export default function Experience() {
               </span>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1.5 min-w-0">
               <h3 className="font-bold text-foreground text-base">
                 {lead.organization} — {lead.title}
               </h3>

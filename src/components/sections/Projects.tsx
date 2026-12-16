@@ -28,14 +28,16 @@ export default function Projects() {
       {/* Flagship Case Study: RoomMate */}
       <Card className="rounded-xl border-border bg-card overflow-hidden gap-0 py-0 shadow-xs">
         <CardHeader className="px-6 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 space-y-0">
-          <div className="flex items-center gap-3 flex-wrap font-mono text-xs">
-            <span className="font-semibold text-brand">01 · Flagship</span>
+          <div className="flex items-center gap-2.5 flex-wrap font-mono text-xs">
+            <span className="font-semibold text-brand whitespace-nowrap">01 · Flagship</span>
             <span className="text-muted-foreground" aria-hidden="true">/</span>
-            <span className="text-foreground font-medium">{FEATURED_PROJECT.category}</span>
+            <span className="text-foreground font-medium whitespace-nowrap">
+              {FEATURED_PROJECT.category}
+            </span>
             {FEATURED_PROJECT.stats && (
               <>
                 <span className="text-muted-foreground hidden sm:inline" aria-hidden="true">·</span>
-                <span className="text-muted-foreground tabular-nums hidden sm:inline">
+                <span className="text-muted-foreground tabular-nums hidden sm:inline whitespace-nowrap">
                   {FEATURED_PROJECT.stats}
                 </span>
               </>
@@ -43,7 +45,7 @@ export default function Projects() {
           </div>
 
           <div
-            className="inline-flex items-center gap-1 p-1 rounded-lg bg-muted/70 border border-border self-start sm:self-auto"
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-muted/70 border border-border self-start sm:self-auto shrink-0"
             role="tablist"
             aria-label="RoomMate inspection tabs"
           >
@@ -54,7 +56,7 @@ export default function Projects() {
               aria-selected={activeTab === "architecture"}
               aria-controls={archPanelId}
               onClick={() => setActiveTab("architecture")}
-              className={`min-h-8 px-3 py-1 rounded-md font-mono text-xs cursor-pointer transition-colors ${
+              className={`min-h-8 px-3 py-1 rounded-md font-mono text-xs whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === "architecture"
                   ? "bg-card text-foreground font-semibold shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -70,13 +72,13 @@ export default function Projects() {
                 aria-selected={activeTab === "deployments"}
                 aria-controls={envPanelId}
                 onClick={() => setActiveTab("deployments")}
-                className={`min-h-8 px-3 py-1 rounded-md font-mono text-xs cursor-pointer transition-colors inline-flex items-center gap-1.5 ${
+                className={`min-h-8 px-3 py-1 rounded-md font-mono text-xs whitespace-nowrap cursor-pointer transition-colors inline-flex items-center gap-1.5 ${
                   activeTab === "deployments"
                     ? "bg-card text-foreground font-semibold shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Globe size={12} className="text-brand" aria-hidden="true" />
+                <Globe size={12} className="text-brand shrink-0" aria-hidden="true" />
                 <span>Live Envs ({FEATURED_PROJECT.deployments.length})</span>
               </button>
             )}
@@ -102,27 +104,35 @@ export default function Projects() {
             >
               {FEATURED_PROJECT.systemSnapshot && (
                 <>
-                  <div className="flex items-baseline justify-between flex-wrap gap-2">
+                  <div className="flex flex-col gap-1">
                     <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
                       {FEATURED_PROJECT.systemSnapshot.title}
                     </span>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs sm:text-sm text-muted-foreground">
                       {FEATURED_PROJECT.systemSnapshot.summary}
                     </span>
                   </div>
 
-                  {/* Single Hairline-Divided 3-Column Spec Grid (Zero nested card boxes) */}
+                  {/* Uniform 3-Column Spec Grid: Tier top, Title, Body flex-1, Tech baseline pinned */}
                   <div className="rounded-xl border border-border overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border bg-muted/20">
                     {FEATURED_PROJECT.systemSnapshot.layers.map((layer) => (
-                      <div key={layer.tier} className="p-5 flex flex-col gap-2">
-                        <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                          <span className="text-brand font-semibold">{layer.tier}</span>
-                          <span className="text-muted-foreground">{layer.tech}</span>
+                      <div key={layer.tier} className="p-5 flex flex-col gap-3 min-w-0">
+                        <div className="flex flex-col gap-1">
+                          <span className="font-mono text-[11px] uppercase tracking-wider text-brand font-semibold whitespace-nowrap">
+                            {layer.tier}
+                          </span>
+                          <h4 className="font-bold text-sm text-foreground">
+                            {layer.title}
+                          </h4>
                         </div>
-                        <h4 className="font-bold text-sm text-foreground">{layer.title}</h4>
-                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+
+                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed flex-1">
                           {layer.flow}
                         </p>
+
+                        <div className="pt-3 border-t border-border/70 font-mono text-[11px] text-foreground/80">
+                          {layer.tech}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -142,25 +152,24 @@ export default function Projects() {
                   href={dep.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 hover:bg-muted/50 transition-colors flex flex-col justify-between gap-4 group"
+                  className="p-5 hover:bg-muted/50 transition-colors flex flex-col gap-3 min-w-0 group"
                 >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-sm text-foreground group-hover:text-brand transition-colors">
-                        {dep.name}
-                      </span>
-                      <span className="font-mono text-[11px] text-brand uppercase">
-                        {dep.environment}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {dep.description}
-                    </p>
+                  <div className="flex flex-col gap-1">
+                    <span className="font-mono text-[11px] text-brand uppercase tracking-wider font-semibold whitespace-nowrap">
+                      {dep.environment}
+                    </span>
+                    <span className="font-bold text-sm text-foreground group-hover:text-brand transition-colors">
+                      {dep.name}
+                    </span>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-border font-mono text-xs text-muted-foreground group-hover:text-foreground transition-colors">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed flex-1">
+                    {dep.description}
+                  </p>
+
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-border/70 font-mono text-[11px] text-muted-foreground group-hover:text-foreground transition-colors">
                     <span className="truncate">{dep.url.replace("https://", "")}</span>
-                    <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />
+                    <ArrowUpRight size={13} className="shrink-0" aria-hidden="true" />
                   </div>
                 </a>
               ))}
@@ -168,13 +177,13 @@ export default function Projects() {
           )}
         </CardContent>
 
-        <CardFooter className="px-6 sm:px-8 py-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
+        <CardFooter className="px-6 sm:px-8 py-4 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="font-mono text-xs text-muted-foreground">
             <span className="text-foreground font-medium">Stack: </span>
             <span>{FEATURED_PROJECT.stack.join(" · ")}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2.5 shrink-0">
             {FEATURED_PROJECT.links.github && (
               <Button asChild size="default" className="h-9 px-4 text-xs">
                 <a
