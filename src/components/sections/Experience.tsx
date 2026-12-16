@@ -91,7 +91,7 @@ export default function Experience() {
               <h3 className="font-bold text-foreground text-base">
                 {lead.organization} — {lead.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-prose text-pretty">
                 {lead.description}
               </p>
             </div>

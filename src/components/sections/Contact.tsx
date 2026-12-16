@@ -43,10 +43,11 @@ function validateField(field: keyof FormFields, value: string): string | undefin
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [formState, setFormState] = useState<FormFields>({
+  const [formState, setFormState] = useState<FormFields & { website: string }>({
     name: "",
     email: "",
     message: "",
+    website: "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof FormFields, boolean>>>({});
@@ -111,11 +112,12 @@ export default function Contact() {
         name: formState.name.trim(),
         email: formState.email.trim(),
         message: formState.message.trim(),
+        website: formState.website,
       });
       if (res.success) {
         setStatus("success");
         setFeedbackMessage(res.message);
-        setFormState({ name: "", email: "", message: "" });
+        setFormState({ name: "", email: "", message: "", website: "" });
         setErrors({});
         setTouched({});
         setTimeout(() => {
@@ -154,7 +156,7 @@ export default function Contact() {
             <h3 className="font-bold text-foreground text-xl">
               Direct Reach &amp; Collaboration
             </h3>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-prose">
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-prose text-pretty">
               Available for full-time engineering roles, high-throughput backend architecture, or open-source initiatives.
             </p>
 
@@ -222,6 +224,19 @@ export default function Contact() {
 
         {/* Right Column: Accessible Contact Form (Resend Server Action) */}
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+          {/* Anti-spam honeypot field */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={formState.website}
+              onChange={(e) => setFormState((prev) => ({ ...prev, website: e.target.value }))}
+            />
+          </div>
           {errorEntries.length > 0 && (
             <div
               ref={errorSummaryRef}

@@ -48,16 +48,11 @@ export default function Header() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link
             href="#main"
-            className="flex items-center gap-2.5 font-semibold text-foreground text-sm tracking-tight"
+            className="flex flex-col leading-tight font-semibold text-foreground text-sm tracking-tight"
           >
-            <span className="w-8 h-8 rounded-lg bg-primary text-primary-foreground font-mono text-xs font-bold inline-flex items-center justify-center">
-              SS
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span>{SITE_CONFIG.name}</span>
-              <span className="font-mono text-[11px] text-muted-foreground font-normal">
-                {SITE_CONFIG.handle}
-              </span>
+            <span>{SITE_CONFIG.name}</span>
+            <span className="font-mono text-[11px] text-muted-foreground font-normal">
+              {SITE_CONFIG.handle}
             </span>
           </Link>
 

@@ -26,19 +26,19 @@ export default function Home() {
             <HeroBento />
           </section>
 
-          <section id="experience" className="scroll-mt-20 lg:scroll-mt-12">
+          <section id="experience" className="scroll-mt-20 lg:scroll-mt-12 content-auto">
             <Experience />
           </section>
 
-          <section id="projects" className="scroll-mt-20 lg:scroll-mt-12">
+          <section id="projects" className="scroll-mt-20 lg:scroll-mt-12 content-auto">
             <Projects />
           </section>
 
-          <section id="arsenal" className="scroll-mt-20 lg:scroll-mt-12">
+          <section id="arsenal" className="scroll-mt-20 lg:scroll-mt-12 content-auto">
             <Skills />
           </section>
 
-          <section id="contact" className="scroll-mt-20 lg:scroll-mt-12">
+          <section id="contact" className="scroll-mt-20 lg:scroll-mt-12 content-auto">
             <Contact />
           </section>
 

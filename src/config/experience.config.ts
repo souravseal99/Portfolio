@@ -29,7 +29,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     id: "cloudkaptan",
     company: "CloudKaptan",
     role: "Full-Stack Software Engineer",
-    duration: "June 2022 – Present",
+    duration: "June 2023 – Present",
     location: "Kolkata, India",
     domain: "Enterprise Fintech Systems · React, Node.js, PostgreSQL",
     statusBadge: "Active",

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
-import { SITE_CONFIG } from "@/config";
+import { SITE_CONFIG, FEATURED_PROJECT } from "@/config";
 import { Button } from "@/components/ui/button";
 
 export default function HeroBento() {
@@ -20,7 +20,7 @@ export default function HeroBento() {
         <div className="flex items-center gap-2.5 font-mono text-xs text-muted-foreground uppercase tracking-wider">
           <span className="text-brand font-semibold">Overview</span>
           <span aria-hidden="true">·</span>
-          <span>{SITE_CONFIG.location}</span>
+          <span>Full-Stack Engineering</span>
         </div>
 
         <h1 className="text-4xl sm:text-5xl xl:text-[3.4rem] font-bold tracking-tight text-foreground leading-[1.08] text-balance">
@@ -31,7 +31,7 @@ export default function HeroBento() {
           , scalable APIs &amp; reactive interfaces.
         </h1>
 
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-prose">
+        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-prose text-pretty">
           {SITE_CONFIG.hero.elevatorPitch}
         </p>
 
@@ -65,29 +65,29 @@ export default function HeroBento() {
         </div>
       </div>
 
-      {/* Uniform Swiss Hairline Spec Strip */}
+      {/* Deduplicated Swiss Hairline Spec Strip */}
       <dl className="border-y border-border grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
         <div className="py-4 sm:pr-6 flex flex-col justify-between gap-1 min-w-0">
           <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-            Engineering Practice
+            Architecture Focus
           </dt>
           <dd className="text-sm font-semibold text-foreground">
             Type safety, DB to UI
           </dd>
           <dd className="text-xs text-muted-foreground">
-            Optimistic mutations &amp; ACID ledgers
+            Optimistic UI &amp; ACID ledgers
           </dd>
         </div>
 
         <div className="py-4 sm:px-6 flex flex-col justify-between gap-1 min-w-0">
           <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-            Enterprise Tenure
+            Flagship Craft
           </dt>
           <dd className="text-sm font-semibold text-foreground tabular-nums">
-            {SITE_CONFIG.yearsExperience} @ {SITE_CONFIG.company}
+            RoomMate · Open Source
           </dd>
-          <dd className="text-xs text-muted-foreground">
-            Fintech APIs &amp; React platforms
+          <dd className="text-xs text-muted-foreground tabular-nums">
+            {FEATURED_PROJECT.stats}
           </dd>
         </div>
 
@@ -99,7 +99,7 @@ export default function HeroBento() {
             Debian GNU/Linux
           </dd>
           <dd className="text-xs text-muted-foreground">
-            Docker, CI/CD &amp; open source
+            Docker, CI/CD &amp; OSS tooling
           </dd>
         </div>
       </dl>

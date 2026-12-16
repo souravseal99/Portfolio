@@ -21,6 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://souravseal99.vercel.app"),
   title: `${SITE_CONFIG.name} (${SITE_CONFIG.handle}) — ${SITE_CONFIG.role}`,
   description: `${SITE_CONFIG.role} at ${SITE_CONFIG.company} with ${SITE_CONFIG.yearsExperience} experience building scalable web applications.`,
   openGraph: {

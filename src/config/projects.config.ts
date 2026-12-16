@@ -23,6 +23,21 @@ export interface ProjectDeployment {
   description: string;
 }
 
+export interface DemoAccount {
+  role: "ADMIN" | "MEMBER";
+  name: string;
+  email: string;
+  household: string;
+  inviteCode: string;
+}
+
+export interface DemoCredentialsConfig {
+  paasNotice: string;
+  defaultPassword: string;
+  accounts: DemoAccount[];
+  inviteCodes: Array<{ household: string; code: string }>;
+}
+
 export interface ProjectItem {
   id: string;
   fileName: string;
@@ -36,6 +51,7 @@ export interface ProjectItem {
   architectureTrio?: ArchitectureHighlight[];
   systemSnapshot?: SystemSnapshot;
   deployments?: ProjectDeployment[];
+  demoCredentials?: DemoCredentialsConfig;
   codeSnippet?: {
     language: string;
     code: string;
@@ -116,6 +132,38 @@ export const PROJECTS_DATA: ProjectItem[] = [
         description: "Public real-time health checks, cron heartbeat pings, and endpoint latency metrics.",
       },
     ],
+    demoCredentials: {
+      paasNotice:
+        "Hosted on free-tier cloud PaaS: initial requests after idle periods may take ~30–50s while the backend container wakes up.",
+      defaultPassword: "Password123!",
+      accounts: [
+        {
+          role: "ADMIN",
+          name: "Alex Johnson",
+          email: "alex@roommate.dev",
+          household: "Beachside Villa",
+          inviteCode: "BEACH2026",
+        },
+        {
+          role: "MEMBER",
+          name: "Morgan Davis",
+          email: "morgan@roommate.dev",
+          household: "Downtown Loft",
+          inviteCode: "LOFT2026",
+        },
+        {
+          role: "MEMBER",
+          name: "Taylor Smith",
+          email: "taylor@roommate.dev",
+          household: "Beachside Villa",
+          inviteCode: "BEACH2026",
+        },
+      ],
+      inviteCodes: [
+        { household: "Beachside Villa", code: "BEACH2026" },
+        { household: "Downtown Loft", code: "LOFT2026" },
+      ],
+    },
     links: {
       github: "https://github.com/souravseal99/RoomMate",
       live: "https://roommate-app-beta.vercel.app",

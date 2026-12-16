@@ -25,7 +25,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </CardHeader>
 
       <CardContent className="px-6 pb-5 flex-1 flex flex-col gap-3.5">
-        <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-prose text-pretty">
           {project.tagline}
         </p>
 
